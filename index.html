@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina - Future of Currency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              // Custom extensions if needed
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Orbitron', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Fonts: Inter for UI, Orbitron for headings to give a futuristic feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      /* Base styles (Light Mode) */
+      body {
+        background-color: #f8fafc; /* Slate-50 */
+        color: #1e293b; /* Slate-800 */
+      }
+      
+      /* Dark Mode Styles */
+      .dark body {
+        background-color: #020617; /* Slate-950 - Darker for better contrast */
+        color: #ffffff;
+      }
+
+      /* Animated Background Orbs */
+      .orb-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.6;
+        animation: float 10s infinite ease-in-out;
+      }
+      .orb-1 {
+        top: -10%;
+        left: -10%;
+        width: 50vw;
+        height: 50vw;
+        background: #4f46e5; /* Indigo */
+        animation-delay: 0s;
+      }
+      .orb-2 {
+        bottom: -10%;
+        right: -10%;
+        width: 50vw;
+        height: 50vw;
+        background: #db2777; /* Pink */
+        animation-delay: -5s;
+      }
+      .orb-3 {
+        top: 40%;
+        left: 40%;
+        width: 30vw;
+        height: 30vw;
+        background: #0891b2; /* Cyan */
+        animation-delay: -2s;
+        opacity: 0.4;
+      }
+      
+      /* Adjust orb opacity for light mode */
+      body:not(.dark) .orb {
+        opacity: 0.15;
+        filter: blur(100px);
+      }
+      
+      /* Adjust orb opacity for dark mode */
+      .dark .orb {
+        opacity: 0.4; /* Slightly subtler in dark mode to not wash out the dark bg */
+      }
+
+      @keyframes float {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(20px, -20px) scale(1.1); }
+        100% { transform: translate(0, 0) scale(1); }
+      }
+      
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+      
+      .animate-fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+      }
+
+      /* Glassmorphism Utilities - ADAPTIVE */
+      .glass-panel {
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      
+      /* Light Mode Glass */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* Dark Mode Glass - Refined */
+      .dark .glass-panel {
+        background: rgba(15, 23, 42, 0.6); /* Dark Slate with opacity */
+        border: 1px solid rgba(255, 255, 255, 0.05); /* Subtle border */
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4); /* Deeper shadow */
+        backdrop-filter: blur(24px); /* Stronger blur */
+      }
+      
+      /* Glass Input - Adaptive */
+      .glass-input {
+        transition: all 0.3s ease;
+      }
+      /* Light Mode Input */
+      .glass-input {
+        background: rgba(241, 245, 249, 0.8); /* slate-100 */
+        border: 1px solid rgba(203, 213, 225, 0.6); /* slate-300 */
+        color: #0f172a;
+      }
+      .glass-input:focus-within {
+        border-color: rgba(99, 102, 241, 0.5);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
+      }
+      /* Dark Mode Input - Refined */
+      .dark .glass-input {
+        background: rgba(2, 6, 23, 0.4); /* Very dark */
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        color: #f8fafc;
+      }
+      .dark .glass-input:focus-within {
+        background: rgba(2, 6, 23, 0.6);
+        border-color: rgba(99, 102, 241, 0.3);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+      }
+
+      /* Glass Button - Adaptive */
+      .glass-button {
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+      }
+      
+      /* Light Mode Button */
+      .glass-button {
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        border: 1px solid transparent;
+        box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+      }
+      
+      /* Dark Mode Button */
+      .dark .glass-button {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(79, 70, 229, 0.2) 100%); /* Slightly colored tint */
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.1);
+      }
+      
+      .glass-button:hover {
+        transform: translateY(-2px);
+      }
+      .dark .glass-button:hover {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.4) 0%, rgba(79, 70, 229, 0.3) 100%);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        border-color: rgba(99, 102, 241, 0.4);
+      }
+
+      /* Custom Scrollbar for Dropdowns */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.3);
+        border-radius: 3px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 116, 139, 0.5);
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.15);
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+         background: rgba(255,255,255,0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "react": "https://esm.sh/react@^19.2.1",
+    "recharts": "https://esm.sh/recharts@^3.5.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "@heroicons/react/": "https://esm.sh/@heroicons/react@^2.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <!-- Background Elements -->
+    <div class="orb-container">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
